@@ -1,0 +1,156 @@
+---
+import { navigationItems } from '../../data/navigation.js';
+import { companyData } from '../../data/company.js';
+---
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 border-b border-[var(--color-border)]/40 transition-colors duration-300" id="header-inner">
+      <!-- Elemento vacío izquierdo para balancear el centrado perfecto del logo -->
+      <div class="w-12 sm:w-24 flex items-center">
+        <span class="hidden sm:inline-block text-xs font-mono tracking-widest uppercase text-[var(--color-primary)]/60">
+          Chimbote
+        </span>
+      </div>
+
+      <!-- Logotipo institucional centrado -->
+      <a href="#inicio" class="flex flex-col items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded px-2 py-1" aria-label="Hatun Obra - Ir al inicio">
+        <span class="text-xl sm:text-2xl font-light tracking-tight text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] uppercase">
+          {companyData.name}
+        </span>
+        <span class="text-xs tracking-widest uppercase text-[var(--color-primary)]/70 font-mono -mt-0.5">
+          Ingeniería & Obra
+        </span>
+      </a>
+
+      <!-- Botón de apertura de drawer en extremo derecho -->
+      <div class="w-12 sm:w-24 flex justify-end">
+        <button
+          type="button"
+          id="menu-trigger"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+          aria-label="Abrir menú principal de navegación"
+          class="inline-flex items-center justify-center p-2 rounded text-[var(--color-primary-dark)] hover:bg-[var(--color-border)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] min-h-11 min-w-11 cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Drawer fuera del header para evitar que backdrop-filter lo atrape en su stacking context -->
+<div
+  id="nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú principal"
+  style="display:none"
+  class="fixed inset-0 z-[200] bg-[var(--color-bg-main)] text-[var(--color-primary-dark)] opacity-0 transition-opacity duration-300 flex-col justify-between p-6 sm:p-12 overflow-y-auto"
+>
+  <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-6">
+    <span class="text-lg font-light tracking-tight uppercase font-[family-name:var(--font-heading)]">
+      {companyData.name}
+    </span>
+    <button
+      type="button"
+      id="menu-close"
+      aria-label="Cerrar menú principal"
+      class="p-2 rounded text-[var(--color-primary-dark)] hover:bg-[var(--color-border)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] min-h-11 min-w-11 cursor-pointer"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Lista vertical con tipografía amplia y generoso espaciado -->
+  <nav class="my-auto py-8">
+    <ul class="flex flex-col gap-5 sm:gap-8 list-none m-0 p-0">
+      {navigationItems.map((item, idx) => (
+        <li>
+          <a
+            href={item.href}
+            class="nav-link group flex items-baseline gap-4 text-3xl sm:text-5xl font-light text-[var(--color-primary-dark)] hover:text-[var(--color-accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded"
+          >
+            <span class="text-xs font-mono text-[var(--color-primary)]/50 group-hover:text-[var(--color-accent-hover)]">
+              0{idx + 1}
+            </span>
+            <span class="font-[family-name:var(--font-heading)]">{item.label}</span>
+            {item.description && (
+              <span class="hidden md:inline text-xs font-normal text-[var(--color-primary)]/60 font-sans ml-4">
+                / {item.description}
+              </span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <!-- Base del drawer con contacto breve -->
+  <div class="pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[var(--color-primary)]/70">
+    <p>{companyData.location} • Edificación & Obras Civiles</p>
+    <p class="font-mono">{companyData.phone}</p>
+  </div>
+</div>
+
+<script>
+  const header = document.getElementById('site-header');
+  const headerInner = document.getElementById('header-inner');
+  const trigger = document.getElementById('menu-trigger');
+  const closeBtn = document.getElementById('menu-close');
+  const drawer = document.getElementById('nav-drawer') as HTMLElement | null;
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  // Sticky transition on scroll
+  const onScroll = () => {
+    if (window.scrollY > 30) {
+      header?.classList.add('bg-[var(--color-bg-main)]/95', 'backdrop-blur-md', 'shadow-xs');
+      headerInner?.classList.remove('border-b');
+    } else {
+      header?.classList.remove('bg-[var(--color-bg-main)]/95', 'backdrop-blur-md', 'shadow-xs');
+      headerInner?.classList.add('border-b');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Drawer open / close
+  const openMenu = () => {
+    if (!drawer || !trigger) return;
+    drawer.style.display = 'flex';
+    requestAnimationFrame(() => {
+      drawer.classList.remove('opacity-0');
+      drawer.classList.add('opacity-100');
+    });
+    trigger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  };
+
+  const closeMenu = () => {
+    if (!drawer || !trigger) return;
+    drawer.classList.remove('opacity-100');
+    drawer.classList.add('opacity-0');
+    setTimeout(() => {
+      drawer.style.display = 'none';
+      document.body.style.overflow = '';
+      trigger.focus();
+    }, 300);
+    trigger.setAttribute('aria-expanded', 'false');
+  };
+
+  trigger?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+  // Escape key handler
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && trigger?.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+    }
+  });
+</script>

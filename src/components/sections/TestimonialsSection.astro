@@ -1,0 +1,33 @@
+---
+import Container from '../ui/Container.astro';
+import TestimonialCard from '../cards/TestimonialCard.astro';
+import { testimonialsData } from '../../data/testimonials.js';
+---
+<section id="testimonios" class="py-20 md:py-32 bg-[var(--color-bg-main)]">
+  <Container>
+    <!-- Encabezado centrado de corte sobrio precedido por amplio respiro vertical (Blueprint) -->
+    <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+      <span class="text-xs uppercase tracking-widest text-[var(--color-primary)]/60 font-mono block mb-2">
+        Experiencias de Obra
+      </span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)]">
+        Confianza sustentada en rigor técnico y cumplimiento
+      </h2>
+      <p class="text-xs sm:text-sm text-[var(--color-primary)]/70 mt-3 leading-relaxed">
+        Opiniones sobre proyectos residenciales, comerciales e industriales desarrollados en la provincia del Santa.
+      </p>
+    </div>
+
+    <!-- Grilla simétrica de 3 columnas en escritorio / carrusel horizontal con scroll-snap en móvil (UI-1.5) -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:overflow-visible">
+      {testimonialsData.map((item) => (
+        <TestimonialCard
+          quote={item.quote}
+          clientName={item.clientName}
+          projectType={item.projectType}
+          location={item.location}
+        />
+      ))}
+    </div>
+  </Container>
+</section>

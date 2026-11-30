@@ -1,0 +1,11 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = '' } = Astro.props;
+---
+<span class={`inline-block text-xs font-medium uppercase tracking-wider text-[var(--color-primary)]/75 border-b border-[var(--color-border)] pb-0.5 ${className}`}>
+  {text}
+</span>

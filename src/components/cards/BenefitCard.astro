@@ -1,0 +1,28 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  badge?: string;
+  class?: string;
+}
+
+const { title, description, badge, class: className = '' } = Astro.props;
+---
+<div class={`flex flex-col gap-2.5 p-6 border border-[var(--color-border)] rounded-xl bg-[var(--color-bg-surface)] transition-colors hover:border-[var(--color-primary)]/30 ${className}`}>
+  <div class="flex items-center justify-between gap-3">
+    {badge && (
+      <span class="text-xs uppercase tracking-widest font-semibold text-[var(--color-primary)]/70">
+        {badge}
+      </span>
+    )}
+    <Icon name="check" size="sm" class="text-[var(--color-accent)]" />
+  </div>
+  <h3 class="text-base md:text-lg font-medium tracking-tight text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)]">
+    {title}
+  </h3>
+  <p class="text-xs md:text-sm text-[var(--color-primary)]/75 leading-relaxed font-[family-name:var(--font-body)]">
+    {description}
+  </p>
+</div>

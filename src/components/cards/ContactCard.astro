@@ -1,0 +1,39 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  label: string;
+  value: string;
+  href: string;
+  icon?: string;
+  isPlaceholder?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  value,
+  href,
+  icon = 'map-pin',
+  isPlaceholder = false,
+  class: className = '',
+} = Astro.props;
+
+const iconName = (['phone', 'mail', 'map-pin', 'clock'].includes(icon) ? icon : 'map-pin') as 'phone' | 'mail' | 'map-pin' | 'clock';
+---
+<a
+  href={href}
+  class={`flex items-start gap-4 p-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] transition-all hover:border-[var(--color-primary)]/40 hover:bg-white group ${className}`}
+>
+  <div class="p-2.5 rounded-lg bg-[var(--color-bg-main)] text-[var(--color-primary)] group-hover:text-[var(--color-primary-dark)] transition-colors">
+    <Icon name={iconName} size="md" />
+  </div>
+  <div class="flex flex-col gap-0.5">
+    <span class="text-xs font-medium uppercase tracking-wider text-[var(--color-primary)]/60">
+      {label}
+    </span>
+    <span class={`text-sm font-semibold text-[var(--color-primary-dark)] ${isPlaceholder ? 'italic text-amber-700' : ''}`}>
+      {value}
+    </span>
+  </div>
+</a>

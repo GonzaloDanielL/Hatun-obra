@@ -1,0 +1,37 @@
+/* Tokens de diseño deterministas generados para Hatun Obra */
+/* Regla cromática 60-30-10 y Tailwind CSS v4 (100% CSS) */
+
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/300.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  --color-bg-main: #F5F7F8;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-surface-elevated: #FFFFFF;
+  --color-primary: #45474B;
+  --color-primary-dark: #1E2022;
+  --color-secondary: #5C5E62;
+  --color-border: #E2E5E8;
+  --color-accent: #F4CE14;
+  --color-accent-hover: #DEB90F;
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

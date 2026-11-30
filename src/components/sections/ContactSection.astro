@@ -1,0 +1,180 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import ContactInfoCard from '../cards/ContactInfoCard.astro';
+import { companyData } from '../../data/company.js';
+
+const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
+---
+<section id="contacto" class="py-20 md:py-32 bg-[var(--color-bg-surface)] border-t border-[var(--color-border)]">
+  <Container>
+    <!-- Módulo horizontal superior estructurado en 2 columnas asimétricas (Blueprint) -->
+    <div class="p-8 sm:p-12 rounded-3xl bg-[var(--color-bg-main)] border border-[var(--color-border)] mb-14 sm:mb-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <!-- Columna izquierda: icono distintivo, etiqueta y titular directo -->
+        <div class="flex items-start gap-4 sm:gap-6 max-w-2xl">
+          <div class="p-3.5 rounded-2xl bg-[var(--color-accent)] text-[#1E2022] shrink-0 mt-1 shadow-xs">
+            <svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs uppercase tracking-widest text-[var(--color-primary)]/60 font-mono mb-1">
+              Atención y Asesoría Técnica
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] leading-tight">
+              ¿Listo para planificar y construir su próxima obra?
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--color-primary)]/80 mt-2 font-normal leading-relaxed">
+              Solicite una evaluación técnica de su predio o una reunión con nuestro equipo de ingenieros y arquitectos en Nuevo Chimbote.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: botón de acción principal de llamado a la acción alineado al extremo -->
+        <div class="shrink-0 flex items-center">
+          <Button href="#formulario" variant="primary" size="lg">
+            Solicitar Cotización de Obra
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque inferior de doble columna: formulario compacto y tarjetas de localización con mapa -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <!-- Columna Formulario Compacto -->
+      <div id="formulario" class="lg:col-span-6 bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8">
+        <h3 class="text-xl sm:text-2xl font-light text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] mb-2">
+          Consulta Técnica Directa
+        </h3>
+        <p class="text-xs sm:text-sm text-[var(--color-primary)]/70 mb-6">
+          Complete los campos y uno de nuestros especialistas se comunicará con usted.
+        </p>
+
+        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Gracias por su consulta. Nos pondremos en contacto en breve.');">
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-name" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+              Nombre Completo *
+            </label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              required
+              placeholder="Ej. Ing. Juan Pérez"
+              class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] text-sm text-[var(--color-primary-dark)] placeholder:text-[var(--color-primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-phone" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+                Teléfono / WhatsApp *
+              </label>
+              <input
+                type="tel"
+                id="contact-phone"
+                name="phone"
+                required
+                placeholder="Ej. 943 000 000"
+                class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] text-sm text-[var(--color-primary-dark)] placeholder:text-[var(--color-primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-email" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+                Correo Electrónico
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="correo@ejemplo.com"
+                class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] text-sm text-[var(--color-primary-dark)] placeholder:text-[var(--color-primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-service" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+              Tipo de Proyecto o Requerimiento *
+            </label>
+            <select
+              id="contact-service"
+              name="service"
+              required
+              class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] text-sm text-[var(--color-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            >
+              <option value="edificacion">Edificación Residencial / Vivienda</option>
+              <option value="arquitectura">Diseño Arquitectónico y Planos</option>
+              <option value="inmobiliaria">Desarrollo y Gestión Inmobiliaria</option>
+              <option value="remodelacion">Supervisión Técnica y Remodelación</option>
+              <option value="otro">Obras Civiles e Infraestructura</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-message" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+              Detalles o Ubicación del Terreno / Inmueble *
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="3"
+              required
+              placeholder="Describa brevemente las características del proyecto, área aproximada o requerimientos..."
+              class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] text-sm text-[var(--color-primary-dark)] placeholder:text-[var(--color-primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            ></textarea>
+          </div>
+
+          <div class="pt-2">
+            <Button type="submit" variant="primary" class="w-full">
+              Enviar Mensaje de Consulta
+            </Button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Columna Tarjetas de Localización Directa y Mapa Embebido -->
+      <div id="ubicacion" class="lg:col-span-6 flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <ContactInfoCard
+            title="Teléfono Oficial"
+            value={companyData.phone}
+            href={`tel:${companyData.phone}`}
+            icon="phone"
+            isPlaceholder={true}
+          />
+          <ContactInfoCard
+            title="Correo Institucional"
+            value={companyData.email}
+            href={`mailto:${companyData.email}`}
+            icon="mail"
+            isPlaceholder={true}
+          />
+          <ContactInfoCard
+            title="Dirección de Oficina"
+            value={companyData.fullAddress}
+            icon="map-pin"
+            isPlaceholder={true}
+          />
+          <ContactInfoCard
+            title="Horario de Atención"
+            value={companyData.businessHours}
+            icon="clock"
+            isPlaceholder={true}
+          />
+        </div>
+
+        <!-- Mapa interactivo de Google Maps embebido según especificación obligatoria -->
+        <div class="rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-main)] shadow-xs mt-2">
+          <iframe
+            src={`https://maps.google.com/maps?q=${encodedMapLocation}&output=embed`}
+            title="Mapa de ubicación de Hatun Obra en Nuevo Chimbote"
+            loading="lazy"
+            class="w-full max-w-full h-72 md:h-80 block border-0"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

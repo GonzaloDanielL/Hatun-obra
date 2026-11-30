@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  badge?: string;
+  index: number;
+}
+
+const { title, description, badge, index } = Astro.props;
+---
+<div class="py-6 border-b border-[var(--color-border)] last:border-b-0 flex flex-col gap-2 group">
+  <div class="flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="text-xs font-mono font-medium text-[var(--color-primary)]/50 transition-colors duration-200 group-hover:text-accent-hover">
+        0{index + 1}
+      </span>
+      <h3 class="text-base md:text-lg font-medium text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] transition-colors duration-200 group-hover:text-accent-hover">
+        {title}
+      </h3>
+    </div>
+    {badge && (
+      <span class="text-xs font-medium tracking-wide uppercase px-2 py-0.5 rounded bg-[var(--color-border)]/40 text-[var(--color-primary)] transition-colors duration-200 group-hover:text-accent-hover">
+        {badge}
+      </span>
+    )}
+  </div>
+  <p class="text-sm text-[var(--color-primary)]/80 leading-relaxed pl-7">
+    {description}
+  </p>
+</div>

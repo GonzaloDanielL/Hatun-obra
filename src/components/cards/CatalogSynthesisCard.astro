@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  class?: string;
+}
+
+const { title, description, class: className = '' } = Astro.props;
+---
+<div class={`flex flex-col justify-between w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto p-6 md:p-8 rounded-2xl bg-[var(--color-bg-surface)] border border-[var(--color-border)] ${className}`}>
+  <div>
+    <div class="w-8 h-1 bg-[var(--color-accent)] mb-6 rounded-full" aria-hidden="true"></div>
+    <span class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]/60">
+      Visión Constructiva
+    </span>
+    <h3 class="text-lg md:text-xl font-normal text-[var(--color-primary-dark)] mt-2 font-[family-name:var(--font-heading)] leading-snug">
+      {title}
+    </h3>
+  </div>
+  <p class="text-sm text-[var(--color-primary)]/80 leading-relaxed mt-4 font-[family-name:var(--font-body)]">
+    {description}
+  </p>
+  <div class="mt-6 pt-4 border-t border-[var(--color-border)]/60 flex items-center justify-between text-xs text-[var(--color-primary)]/70">
+    <span>Supervisión Certificada</span>
+    <span class="font-medium text-[var(--color-primary-dark)]">RNE Vigente</span>
+  </div>
+</div>

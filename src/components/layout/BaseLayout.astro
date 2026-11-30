@@ -1,0 +1,90 @@
+---
+import Header from '../sections/Header.astro';
+import Footer from '../sections/Footer.astro';
+import { siteMetadata, companyData } from '../../data/site-config.js';
+import '../../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteMetadata.name} | ${siteMetadata.tagline}`,
+  description = siteMetadata.description,
+} = Astro.props;
+
+// Schema.org LocalBusiness para Landing SEO local en Nuevo Chimbote
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: companyData.name,
+  legalName: companyData.legalName,
+  description: companyData.description,
+  url: siteMetadata.url,
+  telephone: companyData.phone,
+  email: companyData.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: companyData.fullAddress,
+    addressLocality: 'Nuevo Chimbote',
+    addressRegion: 'Áncash',
+    addressCountry: 'PE',
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Nuevo Chimbote' },
+    { '@type': 'AdministrativeArea', name: 'Chimbote' },
+    { '@type': 'AdministrativeArea', name: 'Región Áncash' },
+  ],
+  priceRange: '$$',
+  openingHours: 'Mo-Sa 08:00-18:00',
+};
+---
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Primario -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="construccion nuevo chimbote, empresa constructora ancash, arquitectura chimbote, edificaciones residenciales, obras civiles, hatun obra" />
+    <link rel="canonical" href={siteMetadata.url} />
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteMetadata.url} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={siteMetadata.name} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body class="bg-[var(--color-bg-main)] text-[var(--color-primary)] font-[family-name:var(--font-body)] antialiased min-h-screen flex flex-col selection:bg-[var(--color-accent)] selection:text-[var(--color-primary-dark)]">
+    <!-- Enlace de salto accesible para lectores de pantalla y navegación por teclado (A11Y) -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--color-accent)] focus:text-[var(--color-primary-dark)] focus:font-semibold focus:rounded focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1 w-full overflow-x-clip">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
