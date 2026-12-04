@@ -1,16 +1,18 @@
 ---
-import { Image } from 'astro:assets';
-import Container from '../ui/Container.astro';
-import DifferentiatorCard from '../cards/DifferentiatorCard.astro';
-import { aboutData } from '../../data/benefits.js';
-import aboutImg from '../../assets/images/about-obra.jpg';
+import { Image } from "astro:assets";
+import Container from "../ui/Container.astro";
+import DifferentiatorCard from "../cards/DifferentiatorCard.astro";
+import SubContainer from "../ui/SubContainer.astro";
+import { aboutData } from "../../data/benefits.js";
+import aboutImg from "../../assets/images/about-obra.jpg";
 ---
-<section id="nosotros" class="py-20 md:py-32 bg-[var(--color-bg-main)] border-t border-[var(--color-border)]">
-  <Container>
+
+<Container id="nosotros" class="bg-bg-surface seccion-beneficios">
+  <SubContainer>
     <!-- Disposición asimétrica en 2 columnas según [SECTION_BENEFITS_ABOUT] -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       <!-- Lateral dedicado a fotografía vertical de gran formato -->
-      <div class="lg:col-span-5 sticky top-28 self-start">
+      <div class="lg:col-span-5 sticky top-28 self-start imagen-beneficios">
         <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-[var(--color-border)] shadow-xs">
           <Image
             src={aboutImg}
@@ -25,14 +27,15 @@ import aboutImg from '../../assets/images/about-obra.jpg';
               Práctica de Campo
             </span>
             <p class="text-sm font-light text-white/90">
-              Control técnico exhaustivo de armaduras y vaciados in situ en cada etapa.
+              Control técnico exhaustivo de armaduras y vaciados in situ en cada
+              etapa.
             </p>
           </div>
         </div>
       </div>
 
       <!-- Lateral opuesto: Titular, párrafo editorial continuo y celdas modulares -->
-      <div class="lg:col-span-7 flex flex-col">
+      <div class="lg:col-span-7 flex flex-col titulo-beneficios">
         <span class="text-xs uppercase tracking-widest text-[var(--color-primary)]/60 font-mono block mb-3">
           Criterio & Metodología
         </span>
@@ -54,10 +57,36 @@ import aboutImg from '../../assets/images/about-obra.jpg';
               description={item.description}
               badge={item.badge}
               index={idx}
+              class="items-beneficios"
             />
           ))}
         </div>
       </div>
     </div>
-  </Container>
-</section>
+  </SubContainer>
+</Container>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    defaults: {
+      y: 40,
+      autoAlpha: 0,
+      stagger: 0.15,
+      ease: "power2.out",
+    },
+    scrollTrigger: {
+      trigger: ".seccion-beneficios",
+      start: "top 60%",
+      once: true,
+    },
+  });
+
+  tl.from(".titulo-beneficios", { duration: 1 })
+    .from(".imagen-beneficios", { duration: 1 }, "-=0.7")
+    .from(".items-beneficios", { duration: 1 }, "-=0.7")
+</script>

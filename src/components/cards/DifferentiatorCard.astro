@@ -4,11 +4,12 @@ interface Props {
   description: string;
   badge?: string;
   index: number;
+  class?: string;
 }
 
-const { title, description, badge, index } = Astro.props;
+const { title, description, badge, index, class: className = ''} = Astro.props;
 ---
-<div class="py-6 border-b border-[var(--color-border)] last:border-b-0 flex flex-col gap-2 group">
+<div class=`py-6 border-b border-[var(--color-border)] last:border-b-0 flex flex-col gap-2 group ${className}`>
   <div class="flex items-center justify-between gap-4">
     <div class="flex items-center gap-3">
       <span class="text-xs font-mono font-medium text-[var(--color-primary)]/50 transition-colors duration-200 group-hover:text-accent-hover">

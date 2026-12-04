@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import heroBg from '../../assets/images/hero-architecture.jpg';
-import { companyData } from '../../data/company.js';
+import { Image } from "astro:assets";
+import heroBg from "../../assets/images/hero-architecture.jpg";
+import { companyData } from "../../data/company.js";
 ---
+
 <section id="inicio" class="relative pt-24 px-3 sm:px-6 lg:px-8">
-  <div class="relative w-full min-h-[calc(100svh-6.5rem)] md:max-h-dvh flex flex-col justify-end overflow-hidden rounded-3xl md:rounded-[2.5rem] bg-[var(--color-primary-dark)]">
+  <div class="relative w-full min-h-[calc(100svh-6.5rem)] md:max-h-dvh flex flex-col justify-end overflow-hidden rounded-3xl md:rounded-[2.5rem] bg-[var(--color-primary-dark)] opacity-0 hero-contenedor">
     <!-- Fotografía a sangre completa con esquinas superiores redondeadas -->
     <Image
       src={heroBg}
@@ -22,14 +23,13 @@ import { companyData } from '../../data/company.js';
     <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 pb-12 sm:pb-16 md:pb-20">
       <div class="max-w-4xl">
         <!-- Sin antetítulo superior ni píldoras, titular directo en 2 líneas de peso ligero -->
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-[1.08] font-[family-name:var(--font-heading)]">
-          Arquitectura que trasciende,<br class="hidden sm:inline" />
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-[1.08] font-[family-name:var(--font-heading)] opacity-0 hero-title">
+          Arquitectura que trasciende,
+          <br class="hidden sm:inline" />
           construcción que perdura.
         </h1>
-        <div class="mt-6 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-white/80 font-light">
-          <span class="flex items-center gap-2">
-            {companyData.location}
-          </span>
+        <div class="mt-6 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-white/80 opacity-0 hero-text">
+          <span class="flex items-center gap-2">{companyData.location}</span>
           <span class="hidden sm:inline text-white/40">•</span>
           <span>Edificación Residencial, Obras Civiles e Ingeniería</span>
         </div>
@@ -37,3 +37,32 @@ import { companyData } from '../../data/company.js';
     </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from "gsap";
+
+  const secuencia = gsap.timeline();
+
+  secuencia
+    .fromTo(
+      ".hero-contenedor",
+      {
+        y: 500,
+        autoAlpha: 0,
+      },
+
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.8,
+      },
+    )
+    .to(".hero-title", {
+      autoAlpha: 1,
+      duration: 0.5,
+    }, "-=0.2")
+    .to(".hero-text", {
+      autoAlpha: 1,
+      duration: 0.5,
+    });
+</script>

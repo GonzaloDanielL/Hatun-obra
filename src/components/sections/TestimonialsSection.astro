@@ -1,12 +1,14 @@
 ---
-import Container from '../ui/Container.astro';
-import TestimonialCard from '../cards/TestimonialCard.astro';
-import { testimonialsData } from '../../data/testimonials.js';
+import Container from "../ui/Container.astro";
+import TestimonialCard from "../cards/TestimonialCard.astro";
+import SubContainer from "../ui/SubContainer.astro";
+import { testimonialsData } from "../../data/testimonials.js";
 ---
-<section id="testimonios" class="py-20 md:py-32 bg-[var(--color-bg-main)]">
-  <Container>
+
+<Container id="testimonios" class="seccion-testimonios">
+  <SubContainer>
     <!-- Encabezado centrado de corte sobrio precedido por amplio respiro vertical (Blueprint) -->
-    <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+    <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-14 sm:mb-20 titulo-testimonios">
       <span class="text-xs uppercase tracking-widest text-[var(--color-primary)]/60 font-mono block mb-2">
         Experiencias de Obra
       </span>
@@ -14,7 +16,8 @@ import { testimonialsData } from '../../data/testimonials.js';
         Confianza sustentada en rigor técnico y cumplimiento
       </h2>
       <p class="text-xs sm:text-sm text-[var(--color-primary)]/70 mt-3 leading-relaxed">
-        Opiniones sobre proyectos residenciales, comerciales e industriales desarrollados en la provincia del Santa.
+        Opiniones sobre proyectos residenciales, comerciales e industriales
+        desarrollados en la provincia del Santa.
       </p>
     </div>
 
@@ -26,8 +29,35 @@ import { testimonialsData } from '../../data/testimonials.js';
           clientName={item.clientName}
           projectType={item.projectType}
           location={item.location}
+          class="items-testimonios"
         />
       ))}
     </div>
-  </Container>
-</section>
+  </SubContainer>
+</Container>
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    defaults: {
+      y: 40,
+      autoAlpha: 0,
+      stagger: 0.15,
+      ease: "power2.out",
+    },
+    scrollTrigger: {
+      trigger: ".seccion-testimonios",
+      start: "top 60%",
+      once: true,
+    },
+  });
+
+  tl.from(".titulo-testimonios", { duration: 1 }).from(
+    ".items-testimonios",
+    { duration: 1 },
+    "-=0.7",
+  );
+</script>

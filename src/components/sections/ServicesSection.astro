@@ -1,17 +1,22 @@
 ---
-import { Image } from 'astro:assets';
-import Container from '../ui/Container.astro';
-import ProjectCatalogCard from '../cards/ProjectCatalogCard.astro';
-import { servicesData, catalogProjects, catalogSynthesis } from '../../data/services.js';
+import { Image } from "astro:assets";
+import Container from "../ui/Container.astro";
+import ProjectCatalogCard from "../cards/ProjectCatalogCard.astro";
+import SubContainer from "../ui/SubContainer.astro";
+import {
+  servicesData,
+  catalogProjects,
+  catalogSynthesis,
+} from "../../data/services.js";
 
-import imgEdificaciones from '../../assets/images/service-edificaciones.jpg';
-import imgArquitectura from '../../assets/images/service-arquitectura.jpg';
-import imgInmobiliaria from '../../assets/images/service-inmobiliaria.jpg';
-import imgRemodelacion from '../../assets/images/service-remodelacion.jpg';
+import imgEdificaciones from "../../assets/images/service-edificaciones.jpg";
+import imgArquitectura from "../../assets/images/service-arquitectura.jpg";
+import imgInmobiliaria from "../../assets/images/service-inmobiliaria.jpg";
+import imgRemodelacion from "../../assets/images/service-remodelacion.jpg";
 
-import projResidencial from '../../assets/images/project-residencial.jpg';
-import projComercial from '../../assets/images/project-comercial.jpg';
-import projIndustrial from '../../assets/images/project-industrial.jpg';
+import projResidencial from "../../assets/images/project-residencial.jpg";
+import projComercial from "../../assets/images/project-comercial.jpg";
+import projIndustrial from "../../assets/images/project-industrial.jpg";
 
 const serviceImages = [
   imgEdificaciones,
@@ -20,16 +25,13 @@ const serviceImages = [
   imgRemodelacion,
 ];
 
-const catalogImages = [
-  projResidencial,
-  projComercial,
-  projIndustrial,
-];
+const catalogImages = [projResidencial, projComercial, projIndustrial];
 ---
-<section id="servicios" class="py-20 md:py-32 border-b border-[var(--color-border)]">
-  <Container>
+
+<Container id="servicios" class="seccion-servicios">
+  <SubContainer>
     <!-- Encabezado alineado a la izquierda con divisor horizontal -->
-    <div class="border-b border-[var(--color-border)] pb-8 mb-12 sm:mb-16">
+    <div class="border-b border-[var(--color-border)] pb-8 mb-12 sm:mb-16 titulo-servicios">
       <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-primary)]/60">
         Especialidades & Disciplinas
       </span>
@@ -39,9 +41,16 @@ const catalogImages = [
     </div>
 
     <!-- Nivel Superior: Módulo interactivo en 2 columnas asimétricas -->
-    <div id="services-module" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-20 lg:mb-28">
+    <div
+      id="services-module"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-20 lg:mb-28"
+    >
       <!-- Columna lateral estrecha: Menú vertical de servicios -->
-      <div class="lg:col-span-5 flex flex-col gap-3" role="tablist" aria-label="Especialidades constructivas">
+      <div
+        class="lg:col-span-5 flex flex-col gap-3 items-servicios"
+        role="tablist"
+        aria-label="Especialidades constructivas"
+      >
         {servicesData.map((service, idx) => (
           <button
             type="button"
@@ -57,7 +66,9 @@ const catalogImages = [
             }`}
           >
             <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-mono text-[var(--color-primary)]/50">0{idx + 1}</span>
+              <span class="text-xs font-mono text-[var(--color-primary)]/50">
+                0{idx + 1}
+              </span>
               <h3 class="flex-1 text-base sm:text-lg font-medium text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)]">
                 {service.title}
               </h3>
@@ -70,13 +81,15 @@ const catalogImages = [
       </div>
 
       <!-- Columna adyacente: Visor fotográfico vertical sincronizado -->
-      <div class="lg:col-span-7 sticky top-28 self-start">
+      <div class="lg:col-span-7 sticky top-28 self-start imagen-servicios">
         <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--color-border)]/30 border border-[var(--color-border)]">
           {serviceImages.map((img, idx) => (
             <div
               id={`service-image-${idx}`}
               class={`service-image absolute inset-0 transition-opacity duration-500 ease-in-out ${
-                idx === 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                idx === 0
+                  ? "opacity-100 z-10"
+                  : "opacity-0 z-0 pointer-events-none"
               }`}
             >
               <Image
@@ -102,8 +115,8 @@ const catalogImages = [
     </div>
 
     <!-- Nivel Inferior: Grilla modular de 4 columnas (carrusel en móvil, 4 cols en desktop) -->
-    <div>
-      <div class="flex items-center justify-between mb-8">
+    <div class="sub-servicios-contenedor">
+      <div class="flex items-center justify-between mb-8 titulo-subservicios">
         <h3 class="text-xl sm:text-2xl font-light text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)]">
           Tipologías y Obras Recientes
         </h3>
@@ -112,7 +125,7 @@ const catalogImages = [
         </span>
       </div>
 
-      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible">
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible items-subservicios">
         {catalogProjects.map((project, idx) => (
           <ProjectCatalogCard
             title={project.title}
@@ -125,7 +138,7 @@ const catalogImages = [
         <!-- Cuarta celda reservada para síntesis conceptual -->
         <article class="flex flex-col justify-between p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto h-full">
           <div>
-<!--             <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent)] font-semibold">
+            <!--             <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent)] font-semibold">
               04 / Criterio
             </span> -->
             <h4 class="text-lg font-medium text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] mt-3">
@@ -141,50 +154,112 @@ const catalogImages = [
               class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-[var(--color-primary-dark)] hover:text-[var(--color-accent-hover)] transition-colors"
             >
               <span>Consultar Viabilidad</span>
-              <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              <svg
+                aria-hidden="true"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                />
               </svg>
             </a>
           </div>
         </article>
       </div>
     </div>
-  </Container>
-</section>
+  </SubContainer>
+</Container>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.service-tab');
-  const images = document.querySelectorAll<HTMLDivElement>('.service-image');
-  const module = document.getElementById('services-module');
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".service-tab");
+  const images = document.querySelectorAll<HTMLDivElement>(".service-image");
+  const module = document.getElementById("services-module");
+
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    defaults: {
+      y: 40,
+      autoAlpha: 0,
+      stagger: 0.15,
+      ease: "power2.out",
+    },
+    scrollTrigger: {
+      trigger: ".seccion-servicios",
+      start: "top 60%",
+      once: true,
+    },
+  });
+
+  tl.from(".titulo-servicios", { duration: 1 })
+    .from(".items-servicios", { duration: 1 }, "-=0.7")
+    .from(".imagen-servicios", { duration: 1 }, "-=0.8");
+
+  const ss = gsap.timeline({
+    defaults: {
+      y: 40,
+      autoAlpha: 0,
+      stagger: 0.15,
+      ease: "power2.out",
+    },
+    scrollTrigger: {
+      trigger: ".sub-servicios-contenedor",
+      start: "top 60%",
+      once: true,
+    },
+  });
+
+  ss.from(".titulo-subservicios", { duration: 1 }).from(
+    ".items-subservicios",
+    { duration: 1 },
+    "-=0.7",
+  );
 
   // ── Función compartida de activación ────────────────────────────────────
   function activateTab(targetIdx: number) {
     tabs.forEach((t, i) => {
       const isSelected = i === targetIdx;
-      t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      t.setAttribute("aria-selected", isSelected ? "true" : "false");
       if (isSelected) {
-        t.classList.add('bg-[var(--color-bg-surface)]', 'border-[var(--color-primary)]/40', 'shadow-xs');
-        t.classList.remove('bg-transparent', 'border-[var(--color-border)]');
+        t.classList.add(
+          "bg-[var(--color-bg-surface)]",
+          "border-[var(--color-primary)]/40",
+          "shadow-xs",
+        );
+        t.classList.remove("bg-transparent", "border-[var(--color-border)]");
       } else {
-        t.classList.remove('bg-[var(--color-bg-surface)]', 'border-[var(--color-primary)]/40', 'shadow-xs');
-        t.classList.add('bg-transparent', 'border-[var(--color-border)]');
+        t.classList.remove(
+          "bg-[var(--color-bg-surface)]",
+          "border-[var(--color-primary)]/40",
+          "shadow-xs",
+        );
+        t.classList.add("bg-transparent", "border-[var(--color-border)]");
       }
     });
 
     images.forEach((img, i) => {
       if (i === targetIdx) {
-        img.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
-        img.classList.add('opacity-100', 'z-10');
+        img.classList.remove("opacity-0", "pointer-events-none", "z-0");
+        img.classList.add("opacity-100", "z-10");
       } else {
-        img.classList.remove('opacity-100', 'z-10');
-        img.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+        img.classList.remove("opacity-100", "z-10");
+        img.classList.add("opacity-0", "pointer-events-none", "z-0");
       }
     });
   }
 
   // ── Click ────────────────────────────────────────────────────────────────
   tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
+    tab.addEventListener("click", () => {
       activateTab(Number(tab.dataset.index));
     });
   });
@@ -204,7 +279,10 @@ const catalogImages = [
     const scrolled = -top / (height - window.innerHeight * 0.5);
     const progress = Math.max(0, Math.min(1, scrolled));
 
-    const newIdx = Math.min(tabs.length - 1, Math.floor(progress * tabs.length));
+    const newIdx = Math.min(
+      tabs.length - 1,
+      Math.floor(progress * tabs.length),
+    );
 
     if (newIdx !== activeIdx) {
       activeIdx = newIdx;
@@ -212,5 +290,5 @@ const catalogImages = [
     }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
 </script>

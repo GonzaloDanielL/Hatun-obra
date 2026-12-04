@@ -1,10 +1,17 @@
 ---
-import { navigationItems } from '../../data/navigation.js';
-import { companyData } from '../../data/company.js';
+import { navigationItems } from "../../data/navigation.js";
+import { companyData } from "../../data/company.js";
 ---
-<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 opacity-0 header-contenedor"
+>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20 border-b border-[var(--color-border)]/40 transition-colors duration-300" id="header-inner">
+    <div
+      class="flex items-center justify-between h-20 border-b border-[var(--color-border)]/40 transition-colors duration-300"
+      id="header-inner"
+    >
       <!-- Elemento vacío izquierdo para balancear el centrado perfecto del logo -->
       <div class="w-12 sm:w-24 flex items-center">
         <span class="hidden sm:inline-block text-xs font-mono tracking-widest uppercase text-[var(--color-primary)]/60">
@@ -13,7 +20,11 @@ import { companyData } from '../../data/company.js';
       </div>
 
       <!-- Logotipo institucional centrado -->
-      <a href="#inicio" class="flex flex-col items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded px-2 py-1" aria-label="Hatun Obra - Ir al inicio">
+      <a
+        href="#inicio"
+        class="flex flex-col items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded px-2 py-1"
+        aria-label="Hatun Obra - Ir al inicio"
+      >
         <span class="text-xl sm:text-2xl font-light tracking-tight text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] uppercase">
           {companyData.name}
         </span>
@@ -32,8 +43,19 @@ import { companyData } from '../../data/company.js';
           aria-label="Abrir menú principal de navegación"
           class="inline-flex items-center justify-center p-2 rounded text-[var(--color-primary-dark)] hover:bg-[var(--color-border)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] min-h-11 min-w-11 cursor-pointer"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6h16.5" />
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 9h16.5m-16.5 6h16.5"
+            />
           </svg>
         </button>
       </div>
@@ -60,8 +82,19 @@ import { companyData } from '../../data/company.js';
       aria-label="Cerrar menú principal"
       class="p-2 rounded text-[var(--color-primary-dark)] hover:bg-[var(--color-border)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] min-h-11 min-w-11 cursor-pointer"
     >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18L18 6M6 6l12 12"
+        />
       </svg>
     </button>
   </div>
@@ -78,7 +111,9 @@ import { companyData } from '../../data/company.js';
             <span class="text-xs font-mono text-[var(--color-primary)]/50 group-hover:text-[var(--color-accent-hover)]">
               0{idx + 1}
             </span>
-            <span class="font-[family-name:var(--font-heading)]">{item.label}</span>
+            <span class="font-[family-name:var(--font-heading)]">
+              {item.label}
+            </span>
             {item.description && (
               <span class="hidden md:inline text-xs font-normal text-[var(--color-primary)]/60 font-sans ml-4">
                 / {item.description}
@@ -98,58 +133,75 @@ import { companyData } from '../../data/company.js';
 </div>
 
 <script>
-  const header = document.getElementById('site-header');
-  const headerInner = document.getElementById('header-inner');
-  const trigger = document.getElementById('menu-trigger');
-  const closeBtn = document.getElementById('menu-close');
-  const drawer = document.getElementById('nav-drawer') as HTMLElement | null;
-  const navLinks = document.querySelectorAll('.nav-link');
+  import { gsap } from "gsap";
+  const header = document.getElementById("site-header");
+  const headerInner = document.getElementById("header-inner");
+  const trigger = document.getElementById("menu-trigger");
+  const closeBtn = document.getElementById("menu-close");
+  const drawer = document.getElementById("nav-drawer") as HTMLElement | null;
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  gsap.to(".header-contenedor", {
+    autoAlpha: 1,
+    duration: 1,
+  });
 
   // Sticky transition on scroll
   const onScroll = () => {
     if (window.scrollY > 30) {
-      header?.classList.add('bg-[var(--color-bg-main)]/95', 'backdrop-blur-md', 'shadow-xs');
-      headerInner?.classList.remove('border-b');
+      header?.classList.add(
+        "bg-[var(--color-bg-main)]/95",
+        "backdrop-blur-md",
+        "shadow-xs",
+      );
+      headerInner?.classList.remove("border-b");
     } else {
-      header?.classList.remove('bg-[var(--color-bg-main)]/95', 'backdrop-blur-md', 'shadow-xs');
-      headerInner?.classList.add('border-b');
+      header?.classList.remove(
+        "bg-[var(--color-bg-main)]/95",
+        "backdrop-blur-md",
+        "shadow-xs",
+      );
+      headerInner?.classList.add("border-b");
     }
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   // Drawer open / close
   const openMenu = () => {
     if (!drawer || !trigger) return;
-    drawer.style.display = 'flex';
+    drawer.style.display = "flex";
     requestAnimationFrame(() => {
-      drawer.classList.remove('opacity-0');
-      drawer.classList.add('opacity-100');
+      drawer.classList.remove("opacity-0");
+      drawer.classList.add("opacity-100");
     });
-    trigger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+    trigger.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
     closeBtn?.focus();
   };
 
   const closeMenu = () => {
     if (!drawer || !trigger) return;
-    drawer.classList.remove('opacity-100');
-    drawer.classList.add('opacity-0');
+    drawer.classList.remove("opacity-100");
+    drawer.classList.add("opacity-0");
     setTimeout(() => {
-      drawer.style.display = 'none';
-      document.body.style.overflow = '';
+      drawer.style.display = "none";
+      document.body.style.overflow = "";
       trigger.focus();
     }, 300);
-    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute("aria-expanded", "false");
   };
 
-  trigger?.addEventListener('click', openMenu);
-  closeBtn?.addEventListener('click', closeMenu);
-  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+  trigger?.addEventListener("click", openMenu);
+  closeBtn?.addEventListener("click", closeMenu);
+  navLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
   // Escape key handler
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && trigger?.getAttribute('aria-expanded') === 'true') {
+  window.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      trigger?.getAttribute("aria-expanded") === "true"
+    ) {
       closeMenu();
     }
   });

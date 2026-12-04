@@ -1,21 +1,34 @@
 ---
-import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
-import ContactInfoCard from '../cards/ContactInfoCard.astro';
-import { companyData } from '../../data/company.js';
+import Container from "../ui/Container.astro";
+import Button from "../ui/Button.astro";
+import ContactInfoCard from "../cards/ContactInfoCard.astro";
+import SubContainer from "../ui/SubContainer.astro";
+import { companyData } from "../../data/company.js";
 
-const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
+const encodedMapLocation = encodeURIComponent("Nuevo Chimbote, Ancash, Peru");
 ---
-<section id="contacto" class="py-20 md:py-32 bg-[var(--color-bg-surface)] border-t border-[var(--color-border)]">
-  <Container>
+
+<Container id="contacto" class="bg-bg-surface seccion-contacto">
+  <SubContainer>
     <!-- Módulo horizontal superior estructurado en 2 columnas asimétricas (Blueprint) -->
-    <div class="p-8 sm:p-12 rounded-3xl bg-[var(--color-bg-main)] border border-[var(--color-border)] mb-14 sm:mb-20">
+    <div class="p-8 sm:p-12 rounded-3xl bg-[var(--color-bg-main)] border border-[var(--color-border)] mb-14 sm:mb-20 titulo-contacto">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <!-- Columna izquierda: icono distintivo, etiqueta y titular directo -->
         <div class="flex items-start gap-4 sm:gap-6 max-w-2xl">
           <div class="p-3.5 rounded-2xl bg-[var(--color-accent)] text-[#1E2022] shrink-0 mt-1 shadow-xs">
-            <svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+            <svg
+              aria-hidden="true"
+              class="w-7 h-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253"
+              />
             </svg>
           </div>
           <div class="flex flex-col">
@@ -26,7 +39,8 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
               ¿Listo para planificar y construir su próxima obra?
             </h2>
             <p class="text-sm sm:text-base text-[var(--color-primary)]/80 mt-2 font-normal leading-relaxed">
-              Solicite una evaluación técnica de su predio o una reunión con nuestro equipo de ingenieros y arquitectos en Nuevo Chimbote.
+              Solicite una evaluación técnica de su predio o una reunión con
+              nuestro equipo de ingenieros y arquitectos en Nuevo Chimbote.
             </p>
           </div>
         </div>
@@ -43,17 +57,27 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
     <!-- Bloque inferior de doble columna: formulario compacto y tarjetas de localización con mapa -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <!-- Columna Formulario Compacto -->
-      <div id="formulario" class="lg:col-span-6 bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8">
+      <div
+        id="formulario"
+        class="lg:col-span-6 bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 form-contacto"
+      >
         <h3 class="text-xl sm:text-2xl font-light text-[var(--color-primary-dark)] font-[family-name:var(--font-heading)] mb-2">
           Consulta Técnica Directa
         </h3>
         <p class="text-xs sm:text-sm text-[var(--color-primary)]/70 mb-6">
-          Complete los campos y uno de nuestros especialistas se comunicará con usted.
+          Complete los campos y uno de nuestros especialistas se comunicará con
+          usted.
         </p>
 
-        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Gracias por su consulta. Nos pondremos en contacto en breve.');">
+        <form
+          class="space-y-4"
+          onsubmit="event.preventDefault(); alert('Gracias por su consulta. Nos pondremos en contacto en breve.');"
+        >
           <div class="flex flex-col gap-1.5">
-            <label for="contact-name" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+            <label
+              for="contact-name"
+              class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]"
+            >
               Nombre Completo *
             </label>
             <input
@@ -68,7 +92,10 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
-              <label for="contact-phone" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+              <label
+                for="contact-phone"
+                class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]"
+              >
                 Teléfono / WhatsApp *
               </label>
               <input
@@ -81,7 +108,10 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
               />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label for="contact-email" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+              <label
+                for="contact-email"
+                class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]"
+              >
                 Correo Electrónico
               </label>
               <input
@@ -95,7 +125,10 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="contact-service" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+            <label
+              for="contact-service"
+              class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]"
+            >
               Tipo de Proyecto o Requerimiento *
             </label>
             <select
@@ -104,16 +137,27 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
               required
               class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] text-sm text-[var(--color-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
-              <option value="edificacion">Edificación Residencial / Vivienda</option>
-              <option value="arquitectura">Diseño Arquitectónico y Planos</option>
-              <option value="inmobiliaria">Desarrollo y Gestión Inmobiliaria</option>
-              <option value="remodelacion">Supervisión Técnica y Remodelación</option>
+              <option value="edificacion">
+                Edificación Residencial / Vivienda
+              </option>
+              <option value="arquitectura">
+                Diseño Arquitectónico y Planos
+              </option>
+              <option value="inmobiliaria">
+                Desarrollo y Gestión Inmobiliaria
+              </option>
+              <option value="remodelacion">
+                Supervisión Técnica y Remodelación
+              </option>
               <option value="otro">Obras Civiles e Infraestructura</option>
             </select>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="contact-message" class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]">
+            <label
+              for="contact-message"
+              class="text-xs sm:text-sm font-medium text-[var(--color-primary-dark)]"
+            >
               Detalles o Ubicación del Terreno / Inmueble *
             </label>
             <textarea
@@ -135,7 +179,7 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
       </div>
 
       <!-- Columna Tarjetas de Localización Directa y Mapa Embebido -->
-      <div id="ubicacion" class="lg:col-span-6 flex flex-col gap-4">
+      <div id="ubicacion" class="lg:col-span-6 flex flex-col gap-4 datos-servicios">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <ContactInfoCard
             title="Teléfono Oficial"
@@ -176,5 +220,30 @@ const encodedMapLocation = encodeURIComponent('Nuevo Chimbote, Ancash, Peru');
         </div>
       </div>
     </div>
-  </Container>
-</section>
+  </SubContainer>
+</Container>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    defaults: {
+      y: 40,
+      autoAlpha: 0,
+      stagger: 0.15,
+      ease: "power2.out",
+    },
+    scrollTrigger: {
+      trigger: ".seccion-contacto",
+      start: "top 60%",
+      once: true,
+    },
+  });
+
+  tl.from(".titulo-contacto", { duration: 1 })
+    .from(".form-contacto", { duration: 1 }, "-=0.4")
+    .from(".datos-servicios", { duration: 1 }, "-=0.5");
+</script>

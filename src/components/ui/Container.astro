@@ -6,6 +6,7 @@ interface Props {
 }
 const { class: className = '', id, as: Component = 'div' } = Astro.props;
 ---
-<Component id={id} class={`w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
+<Component id={id} class={`w-full px-4 sm:px-6 lg:px-20 xl:px-0 py-16 md:py-24 lg:py-32 flex items-center justify-center ${className}`}>
   <slot />
 </Component>
+

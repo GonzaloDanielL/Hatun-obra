@@ -1,23 +1,33 @@
 ---
-import Container from '../ui/Container.astro';
-import { navigationItems } from '../../data/navigation.js';
-import { companyData } from '../../data/company.js';
+import Container from "../ui/Container.astro";
+import { navigationItems } from "../../data/navigation.js";
+import { companyData } from "../../data/company.js";
+import SubContainer from "../ui/SubContainer.astro";
 ---
-<footer class="bg-[var(--color-primary-dark)] text-white pt-16 pb-12 border-t border-white/10">
-  <Container>
+
+<Container class="bg-primary-dark text-bg-main">
+  <SubContainer>
     <!-- Cuatro columnas superiores según [SECTION_FOOTER] -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
       <!-- Columna 1: Logotipo tipográfico, texto legal, dirección física y correo -->
       <div class="lg:col-span-4 flex flex-col gap-3">
-        <a href="#inicio" class="text-2xl font-light tracking-widest uppercase text-white font-[family-name:var(--font-heading)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded w-fit">
+        <a
+          href="#inicio"
+          class="text-2xl font-light tracking-widest uppercase text-white font-[family-name:var(--font-heading)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded w-fit"
+        >
           {companyData.name}
         </a>
         <p class="text-xs text-white/70 leading-relaxed max-w-sm mt-1">
-          {companyData.legalName} • RUC {companyData.ruc}. Empresa dedicada a la edificación residencial, comercial y proyectos de arquitectura e ingeniería civil en Nuevo Chimbote y la región Áncash.
+          {companyData.legalName} • RUC {companyData.ruc}. Empresa dedicada a la
+          edificación residencial, comercial y proyectos de arquitectura e
+          ingeniería civil en Nuevo Chimbote y la región Áncash.
         </p>
         <div class="flex flex-col gap-1 text-xs text-white/80 mt-2 font-mono">
           <span>{companyData.fullAddress}</span>
-          <a href={`mailto:${companyData.email}`} class="hover:text-[var(--color-accent)] transition-colors underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded w-fit">
+          <a
+            href={`mailto:${companyData.email}`}
+            class="hover:text-[var(--color-accent)] transition-colors underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded w-fit"
+          >
             {companyData.email}
           </a>
         </div>
@@ -49,22 +59,40 @@ import { companyData } from '../../data/company.js';
         </span>
         <ul class="flex flex-col gap-2 list-none p-0 m-0 text-sm">
           <li>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded">
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded"
+            >
               LinkedIn
             </a>
           </li>
           <li>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded">
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded"
+            >
               Facebook
             </a>
           </li>
           <li>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded"
+            >
               Instagram
             </a>
           </li>
           <li>
-            <a href={`tel:${companyData.phone}`} class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded">
+            <a
+              href={`tel:${companyData.phone}`}
+              class="text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded"
+            >
               WhatsApp Directo
             </a>
           </li>
@@ -97,10 +125,13 @@ import { companyData } from '../../data/company.js';
 
     <!-- Banda inferior con divisor sutil, aviso de derechos y créditos -->
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
-      <p>© {new Date().getFullYear()} {companyData.name}. Todos los derechos reservados.</p>
+      <p>
+        © {new Date().getFullYear()} {companyData.name}. Todos los derechos
+        reservados.
+      </p>
       <p class="text-white/40">
         Diseño y arquitectura digital con estándares de ingeniería civil.
       </p>
     </div>
-  </Container>
-</footer>
+  </SubContainer>
+</Container>

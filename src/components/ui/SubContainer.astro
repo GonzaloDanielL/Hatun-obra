@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+  as?: 'div' | 'section' | 'article' | 'header' | 'footer';
+}
+const { class: className = '', id, as: Component = 'div' } = Astro.props;
+---
+<Component class={`w-full max-w-7xl ${className}`}>
+  <slot />
+</Component>
+
+
